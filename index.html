@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סולמות ונחשים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+</head>
+<body>
+  <main class="app">
+
+    <!-- 1. Splash -->
+    <section id="screen-splash" class="screen card active">
+      <h1 class="title">סולמות <span class="amp">&amp;</span> נחשים</h1>
+      <p class="subtitle">Snakes &amp; Ladders</p>
+      <div class="splash-art" id="splash-art" aria-hidden="true"></div>
+      <h2>איך משחקים?</h2>
+      <ul class="rules">
+        <li>🎲 מטילים קוביה ומתקדמים על הלוח, תור אחרי תור מול הבינה המלאכותית.</li>
+        <li>🪜 נחתתם בתחתית סולם? מטפסים למעלה!</li>
+        <li>🐍 נחתתם על ראש נחש? מחליקים למטה.</li>
+        <li>🏁 כדי לנצח צריך להגיע <b>בדיוק</b> למשבצת האחרונה.</li>
+        <li>🔁 לכל אחד יש <b>3 הטלות חוזרות</b>: אחרי ההטלה רואים לאן תנחתו, ואפשר להטיל שוב.</li>
+        <li>⭐ ניצחון מהיר והטלות חוזרות שנשמרו = יותר נקודות בטבלת השיאים.</li>
+      </ul>
+      <button class="btn primary big" data-go="login">בואו נשחק!</button>
+    </section>
+
+    <!-- 2. Login -->
+    <section id="screen-login" class="screen card">
+      <h2>מי משחק?</h2>
+      <form id="login-form" autocomplete="off">
+        <label for="nickname">הכינוי שלך</label>
+        <input id="nickname" name="nickname" type="text" minlength="2" maxlength="15" required placeholder="למשל: מלכת הסולמות">
+        <p class="hint">2–15 תווים. הכינוי יופיע בטבלת השיאים.</p>
+        <p class="error" id="login-error" hidden></p>
+        <button class="btn primary big" type="submit" id="login-btn">כניסה</button>
+      </form>
+    </section>
+
+    <!-- 3. Difficulty -->
+    <section id="screen-level" class="screen card">
+      <p class="greeting">שלום, <b id="hello-name"></b>!</p>
+      <h2>בחרו רמת קושי</h2>
+      <div class="levels" id="levels"></div>
+      <p class="board-note" id="board-note"></p>
+      <div class="row">
+        <button class="btn" id="history-btn-level">📜 ההיסטוריה שלי</button>
+        <button class="btn ghost" data-go="login">החלפת כינוי</button>
+      </div>
+    </section>
+
+    <!-- 4. Game -->
+    <section id="screen-game" class="screen game">
+      <div class="board-wrap">
+        <div class="board" id="board" dir="ltr">
+          <div class="token player" id="token-player" title="את/ה">🙂</div>
+          <div class="token ai" id="token-ai" title="הבינה המלאכותית">🤖</div>
+        </div>
+      </div>
+      <aside class="panel card">
+        <div class="players">
+          <div class="pl player" id="pl-player">
+            <span class="dot"></span><b id="pl-player-name"></b>
+            <span class="meta">משבצת <b id="pos-player">0</b> · 🔁 <b id="rr-player">3</b></span>
+          </div>
+          <div class="pl ai" id="pl-ai">
+            <span class="dot"></span><b>בינה מלאכותית</b>
+            <span class="meta">משבצת <b id="pos-ai">0</b> · 🔁 <b id="rr-ai">3</b></span>
+          </div>
+        </div>
+        <div class="level-tag" id="level-tag"></div>
+        <div class="dice-area">
+          <div class="die" id="die" aria-live="polite"></div>
+          <p class="status" id="status">התור שלך! הטילו את הקוביה.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary big" id="roll-btn">🎲 הטל קוביה</button>
+          <button class="btn primary" id="move-btn" hidden>✔ זוז</button>
+          <button class="btn" id="reroll-btn" hidden>🔁 הטל שוב</button>
+        </div>
+        <ol class="log" id="log"></ol>
+        <button class="btn ghost small" id="quit-btn">יציאה מהמשחק</button>
+      </aside>
+    </section>
+
+    <!-- 5. Game over -->
+    <section id="screen-end" class="screen card">
+      <h2 class="result" id="result-title"></h2>
+      <div class="score-box">
+        <div class="score" id="score-total"></div>
+        <div class="score-label">נקודות</div>
+        <ul class="score-parts" id="score-parts"></ul>
+      </div>
+      <h3>🏆 טבלת השיאים – רמה <span id="lb-level"></span></h3>
+      <p class="saving" id="lb-status">שומר את התוצאה…</p>
+      <table class="table" id="lb-table" hidden>
+        <thead><tr><th>#</th><th>כינוי</th><th>ניקוד</th><th>לוח</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="my-rank" id="my-rank" hidden></p>
+      <div class="row">
+        <button class="btn primary" id="again-btn">🔄 שחק שוב</button>
+        <button class="btn" data-go="level">החלף רמה</button>
+        <button class="btn" id="history-btn-end">📜 ההיסטוריה שלי</button>
+      </div>
+    </section>
+
+    <!-- 6. History -->
+    <section id="screen-history" class="screen card">
+      <h2>📜 ההיסטוריה שלי</h2>
+      <p class="hint">רק את/ה רואה את הרשימה הזו.</p>
+      <p class="saving" id="hist-status">טוען…</p>
+      <table class="table" id="hist-table" hidden>
+        <thead><tr><th>תאריך</th><th>רמה</th><th>לוח</th><th>תוצאה</th><th>תורות</th><th>ניקוד</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button class="btn primary" data-go="level">חזרה</button>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
