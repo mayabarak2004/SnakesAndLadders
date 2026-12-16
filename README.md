@@ -16,20 +16,12 @@
 ## מבנה הריפו
 | נתיב | תפקיד |
 |---|---|
-| `public/` | קובצי המשחק. זו התיקייה שמתפרסמת ל-Firebase Hosting |
-| `public/index.html` | כל המסכים |
-| `public/css/style.css` | העיצוב |
-| `public/js/main.js` | מעבר בין מסכים, ציור הלוח, הנפשות ומהלך המשחק |
-| `public/js/game.js` | חוקי המשחק, הבינה המלאכותית והניקוד. לוגיקה טהורה, בלי DOM |
-| `public/js/boards.js` | מיקומי הסולמות והנחשים לכל לוח ורמה |
-| `public/js/firebase.js` | כל הגישה ל-Firebase: התחברות, היסטוריה וטבלאות שיאים |
-| `public/js/firebase-config.js` | הגדרות החיבור ל-Firebase. הן פומביות, ומותר שיופיעו בקוד |
-| `firebase.json` | הגדרות Firebase: מאיפה מפרסמים ואיפה קובץ הכללים |
-| `.firebaserc` | שיוך הריפו לפרויקט `snakes-and-ladders-f1638` |
-| `firestore.rules` | כללי האבטחה של מסד הנתונים |
-| `tests/simulate.mjs` | בדיקות סימולציה ללוגיקת המשחק |
+| `README.md` | תיאור הפרויקט |
 | `PRD.md` | מסמך התכנון (דרישות המוצר) |
 | `CLAUDE.md` | הנחיות קבועות לסוכן Claude שעובד על הפרויקט |
+| `public/` | קובצי המשחק (HTML, CSS, JavaScript) – מתפרסמים ל-Firebase Hosting |
+| `firebase.json` | הגדרות Firebase: מאיפה מפרסמים ואיפה קובץ הכללים |
+| `firestore.rules` | כללי האבטחה של מסד הנתונים |
 
 ## טכנולוגיות
 - HTML, CSS ו-JavaScript רגיל (ES Modules), בלי שלב build ובלי ספריות.
