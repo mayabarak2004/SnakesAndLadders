@@ -1,37 +1,66 @@
 # סולמות ונחשים · Snakes&Ladders
 
-A browser Snakes & Ladders game: one player against an AI, with an old-school board-game look.
+משחק סולמות ונחשים לדפדפן: שחקן אחד מול בינה מלאכותית, בעיצוב נקי שמזכיר משחקי לוח של פעם.
 
-**Play:** https://mayabarak2004.github.io/SnakesAndLadders/
+🎲 **לשחק עכשיו:** https://snakes-and-ladders-f1638.web.app
 
-## Features
-- Splash screen with instructions, nickname login (Firebase anonymous auth), easy / medium / hard levels.
-- 100-square board on desktop, 20-square board on phones (screen narrower than 700px).
-- 3 rerolls per side: after rolling you see where you'd land and may roll again.
-  The AI uses rerolls randomly (easy), to dodge snakes (medium) or optimally via dynamic programming (hard).
-- Score: win = 500 + speed bonus (up to 500, relative to the board's expected number of turns) + 50 per unused reroll; loss = up to 400 for progress.
-- One top-10 leaderboard per level; your rank is shown even if you're not in the top 10.
-- Private game history per player.
+## מה יש במשחק
+- **מסך פתיחה** עם שם המשחק והוראות.
+- **כניסה עם כינוי**, בלי סיסמה ובלי אימייל. מאחורי הקלעים זו הזדהות אנונימית ב-Firebase Authentication.
+- **שלוש רמות קושי:** קל, בינוני וקשה. כל רמה משנה גם את הלוח וגם את אופן המשחק של הבינה המלאכותית.
+- **לוח מותאם למכשיר:** 100 משבצות במחשב, 20 משבצות בטלפון (מסך צר מ-700px).
+- **הטלה חוזרת:** לכל צד יש 3 הטלות חוזרות. אחרי ההטלה רואים לאן תנחתו ואפשר להטיל שוב. ברמה הקשה הבינה המלאכותית משתמשת בהן בצורה אופטימלית.
+- **ניקוד וטבלת שיאים:** בסוף המשחק מוצגים הניקוד ופירוטו, וטבלת השיאים של הרמה (מקומות 1–10). שחקן שלא נכנס לעשירייה רואה את המקום שלו מתחת לטבלה.
+- **היסטוריה פרטית:** כל שחקן רואה רק את המשחקים שלו.
 
-## Structure
-| File | What it does |
+## מבנה הריפו
+| נתיב | תפקיד |
 |---|---|
-| `index.html` | All screens |
-| `css/style.css` | Styling |
-| `js/main.js` | Screens, board drawing, animations, game flow |
-| `js/game.js` | Pure game rules, AI, scoring |
-| `js/boards.js` | Snake / ladder layouts per board size and level |
-| `js/firebase.js` | Auth, history, leaderboards (Firestore) |
-| `js/firebase-config.js` | Firebase web config (public) |
-| `firestore.rules` | Security rules — paste into Firebase Console → Firestore → Rules |
+| `public/` | קובצי המשחק. זו התיקייה שמתפרסמת ל-Firebase Hosting |
+| `public/index.html` | כל המסכים |
+| `public/css/style.css` | העיצוב |
+| `public/js/main.js` | מעבר בין מסכים, ציור הלוח, הנפשות ומהלך המשחק |
+| `public/js/game.js` | חוקי המשחק, הבינה המלאכותית והניקוד. לוגיקה טהורה, בלי DOM |
+| `public/js/boards.js` | מיקומי הסולמות והנחשים לכל לוח ורמה |
+| `public/js/firebase.js` | כל הגישה ל-Firebase: התחברות, היסטוריה וטבלאות שיאים |
+| `public/js/firebase-config.js` | הגדרות החיבור ל-Firebase. הן פומביות, ומותר שיופיעו בקוד |
+| `firebase.json` | הגדרות Firebase: מאיפה מפרסמים ואיפה קובץ הכללים |
+| `.firebaserc` | שיוך הריפו לפרויקט `snakes-and-ladders-f1638` |
+| `firestore.rules` | כללי האבטחה של מסד הנתונים |
+| `tests/simulate.mjs` | בדיקות סימולציה ללוגיקת המשחק |
+| `PRD.md` | מסמך התכנון (דרישות המוצר) |
+| `CLAUDE.md` | הנחיות קבועות לסוכן Claude שעובד על הפרויקט |
 
-## Firestore data
-- `users/{uid}` – nickname (private)
-- `users/{uid}/games/{id}` – game history (private)
-- `leaderboards/{easy|medium|hard}/scores/{id}` – leaderboard entries (readable by signed-in players)
+## טכנולוגיות
+- HTML, CSS ו-JavaScript רגיל (ES Modules), בלי שלב build ובלי ספריות.
+- Firebase JS SDK v11.10.0, נטען מה-CDN.
+- **Firebase Authentication:** הזדהות אנונימית.
+- **Cloud Firestore:** כינויים, היסטוריה וטבלאות שיאים.
+- **Firebase Hosting:** פרסום לרשת.
 
-## Run locally
+## מבנה הנתונים ב-Firestore
+| נתיב | תוכן | מי רואה |
+|---|---|---|
+| `users/{uid}` | כינוי | השחקן בלבד |
+| `users/{uid}/games/{id}` | היסטוריית משחקים: רמה, לוח, תוצאה, תורות, ניקוד, תאריך | השחקן בלבד |
+| `leaderboards/{easy\|medium\|hard}/scores/{id}` | תוצאות לטבלת השיאים | כל שחקן מחובר |
+
+## הרצה מקומית
 ```bash
+cd public
 python3 -m http.server 8000
 ```
-Then open http://localhost:8000. Add `?fast` to the URL to speed up animations.
+פותחים את http://localhost:8000. אם מוסיפים `?fast` לכתובת, ההנפשות מהירות יותר, וזה נוח לבדיקות.
+
+## בדיקות
+```bash
+node tests/simulate.mjs
+```
+הסקריפט מריץ 2,000 משחקי בינה מלאכותית נגד בינה מלאכותית לכל לוח ורמה. הוא בודק שהלוחות תקינים, שכל משחק מסתיים, שהניקוד בטווח 0–1150, ושהבינה הקשה מנצחת את הקלה ביותר ממחצית המשחקים.
+
+## פרסום
+```bash
+npm install -g firebase-tools
+firebase login
+firebase deploy --only hosting,firestore:rules
+```
